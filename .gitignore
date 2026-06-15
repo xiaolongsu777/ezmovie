@@ -1,0 +1,9 @@
+tools/ffmpeg/
+captures/
+src/**/bin/
+src/**/obj/
+.vs/
+*.user
+*.suo
+*.zip
+*.exe

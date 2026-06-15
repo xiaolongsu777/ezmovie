@@ -1,0 +1,373 @@
+<Window
+    x:Class="ezmovie.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="ezmovie">
+
+    <Grid x:Name="RootGrid" Background="{StaticResource AppShellBrush}" Loaded="OnRootLoaded">
+        <Border
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            Margin="24"
+            Padding="{StaticResource AppCardPadding}"
+            Background="{StaticResource AppCardBrush}"
+            BorderBrush="{StaticResource AppSurfaceBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource AppCardCornerRadius}"
+            MaxWidth="820"
+            MinHeight="0">
+            <StackPanel Spacing="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                        Grid.Column="0"
+                        Style="{StaticResource WindowTitleTextStyle}"
+                        Text="ezmovie" />
+
+                    <Button
+                        x:Name="SettingsButton"
+                        Grid.Column="1"
+                        Style="{StaticResource GearButtonStyle}">
+                        <Button.Flyout>
+                            <Flyout Opened="OnSettingsFlyoutOpened" Placement="BottomEdgeAlignedRight">
+                                <Border
+                                    Width="320"
+                                    Padding="16"
+                                    Background="{StaticResource AppSurfaceBrush}"
+                                    BorderBrush="{StaticResource AppSurfaceBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="22">
+                                    <StackPanel Spacing="14">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="保存位置" />
+                                            <Button
+                                                x:Name="SaveDirectoryFlyoutButton"
+                                                Click="OnOpenSaveDirectoryClicked"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Left"
+                                                Padding="0"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Foreground="{StaticResource AppAccentBrush}" />
+                                            <Button
+                                                Click="OnChooseFolderClicked"
+                                                Content="更改位置"
+                                                Style="{StaticResource CompactActionButtonStyle}" />
+                                        </StackPanel>
+
+                                        <Rectangle Height="1" Fill="{StaticResource AppSurfaceBorderBrush}" />
+
+                                        <StackPanel Spacing="4">
+                                            <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="本地预览地址" />
+                                            <Button
+                                                x:Name="LocalPreviewAddressFlyoutButton"
+                                                Click="OnOpenLocalPreviewClicked"
+                                                HorizontalAlignment="Stretch"
+                                                HorizontalContentAlignment="Left"
+                                                Padding="0"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Foreground="{StaticResource AppAccentBrush}" />
+                                            <Button
+                                                x:Name="CopyLocalPreviewFlyoutButton"
+                                                Click="OnCopyLocalPreviewClicked"
+                                                Content="复制地址"
+                                                Style="{StaticResource CompactActionButtonStyle}" />
+                                        </StackPanel>
+
+                                        <Rectangle Height="1" Fill="{StaticResource AppSurfaceBorderBrush}" />
+
+                                        <StackPanel Spacing="8">
+                                            <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="选项" />
+                                            <CheckBox
+                                                x:Name="IncludeCursorFlyoutCheckBox"
+                                                Checked="OnFlyoutCursorChanged"
+                                                Content="显示鼠标"
+                                                Unchecked="OnFlyoutCursorChanged" />
+                                        </StackPanel>
+
+                                        <Rectangle Height="1" Fill="{StaticResource AppSurfaceBorderBrush}" />
+
+                                        <StackPanel Spacing="10">
+                                            <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="通用设置" />
+
+                                            <Border Style="{StaticResource OptionPanelBorderStyle}">
+                                                <StackPanel Spacing="8">
+                                                    <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="音频选择" />
+                                                    <ComboBox
+                                                        x:Name="AudioModeFlyoutCombo"
+                                                        DisplayMemberPath="Label"
+                                                        SelectionChanged="OnFlyoutSelectionChanged" />
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Style="{StaticResource OptionPanelBorderStyle}">
+                                                <StackPanel Spacing="8">
+                                                    <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="图片格式" />
+                                                    <ComboBox
+                                                        x:Name="ImageFormatFlyoutCombo"
+                                                        DisplayMemberPath="Label"
+                                                        SelectionChanged="OnFlyoutSelectionChanged" />
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Style="{StaticResource OptionPanelBorderStyle}">
+                                                <StackPanel Spacing="8">
+                                                    <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="推流延迟" />
+                                                    <ComboBox
+                                                        x:Name="StreamDelayFlyoutCombo"
+                                                        DisplayMemberPath="Label"
+                                                        SelectionChanged="OnFlyoutSelectionChanged" />
+                                                </StackPanel>
+                                            </Border>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Flyout>
+                        </Button.Flyout>
+                        <FontIcon FontSize="16" Glyph="&#xE713;" />
+                    </Button>
+                </Grid>
+
+                <StackPanel Visibility="Collapsed">
+                    <Button
+                        x:Name="SaveDirectoryText"
+                        Click="OnOpenSaveDirectoryClicked"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Foreground="{StaticResource AppAccentBrush}" />
+                    <Button
+                        x:Name="ChooseFolderButton"
+                        Click="OnChooseFolderClicked"
+                        Content="更改位置"
+                        Style="{StaticResource CompactActionButtonStyle}" />
+                    <Button
+                        x:Name="LocalPreviewAddressText"
+                        Click="OnOpenLocalPreviewClicked"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Left"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Foreground="{StaticResource AppAccentBrush}" />
+                    <Button
+                        x:Name="CopyLocalPreviewButton"
+                        Click="OnCopyLocalPreviewClicked"
+                        Content="复制地址"
+                        Style="{StaticResource CompactActionButtonStyle}" />
+                    <CheckBox
+                        x:Name="IncludeCursorCheckBox"
+                        Checked="OnSelectionChanged"
+                        Content="显示鼠标"
+                        IsChecked="True"
+                        Unchecked="OnSelectionChanged" />
+                    <Border x:Name="AudioOptionsPanel" Style="{StaticResource OptionPanelBorderStyle}">
+                        <ComboBox x:Name="AudioModeCombo" DisplayMemberPath="Label" SelectionChanged="OnSelectionChanged" />
+                    </Border>
+                    <Border x:Name="ImageFormatOptionsPanel" Style="{StaticResource OptionPanelBorderStyle}">
+                        <ComboBox x:Name="ImageFormatCombo" DisplayMemberPath="Label" SelectionChanged="OnSelectionChanged" />
+                    </Border>
+                    <Border x:Name="StreamDelayOptionsPanel" Style="{StaticResource OptionPanelBorderStyle}">
+                        <ComboBox x:Name="StreamDelayCombo" DisplayMemberPath="Label" SelectionChanged="OnSelectionChanged" />
+                    </Border>
+                </StackPanel>
+
+                <Border Style="{StaticResource SectionBorderStyle}">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnSpacing="14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Spacing="8">
+                                <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="模式" />
+                                <Border Style="{StaticResource SegmentedGroupBorderStyle}">
+                                    <Grid x:Name="ModeSegmentGrid" SizeChanged="OnSegmentedGroupSizeChanged">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border
+                                            x:Name="ModeSegmentHighlight"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Stretch"
+                                            Background="{StaticResource AppSegmentHighlightBrush}"
+                                            BorderBrush="#BCD4F6"
+                                            BorderThickness="1"
+                                            CornerRadius="14">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform x:Name="ModeSegmentHighlightTransform" />
+                                            </Border.RenderTransform>
+                                        </Border>
+                                        <RadioButton
+                                            Grid.Column="0"
+                                            x:Name="ScreenshotModeRadio"
+                                            Checked="OnSelectionChanged"
+                                            Content="截图"
+                                            GroupName="ModeGroup"
+                                            IsChecked="True"
+                                            Style="{StaticResource SegmentRadioStyle}" />
+                                        <RadioButton
+                                            Grid.Column="1"
+                                            x:Name="RecordingModeRadio"
+                                            Checked="OnSelectionChanged"
+                                            Content="录屏"
+                                            GroupName="ModeGroup"
+                                            Style="{StaticResource SegmentRadioStyle}" />
+                                        <RadioButton
+                                            Grid.Column="2"
+                                            x:Name="StreamingModeRadio"
+                                            Checked="OnSelectionChanged"
+                                            Content="推流"
+                                            GroupName="ModeGroup"
+                                            Style="{StaticResource SegmentRadioStyle}" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Spacing="8">
+                                <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="目标" />
+                                <Border Style="{StaticResource SegmentedGroupBorderStyle}">
+                                    <Grid x:Name="TargetSegmentGrid" SizeChanged="OnSegmentedGroupSizeChanged">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border
+                                            x:Name="TargetSegmentHighlight"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Stretch"
+                                            Background="{StaticResource AppSegmentHighlightBrush}"
+                                            BorderBrush="#BCD4F6"
+                                            BorderThickness="1"
+                                            CornerRadius="14">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform x:Name="TargetSegmentHighlightTransform" />
+                                            </Border.RenderTransform>
+                                        </Border>
+                                        <RadioButton
+                                            Grid.Column="0"
+                                            x:Name="DisplayTargetRadio"
+                                            Checked="OnSelectionChanged"
+                                            Content="屏幕"
+                                            GroupName="TargetGroup"
+                                            IsChecked="True"
+                                            Style="{StaticResource SegmentRadioStyle}" />
+                                        <RadioButton
+                                            Grid.Column="1"
+                                            x:Name="WindowTargetRadio"
+                                            Checked="OnSelectionChanged"
+                                            Content="窗口"
+                                            GroupName="TargetGroup"
+                                            Style="{StaticResource SegmentRadioStyle}" />
+                                        <RadioButton
+                                            Grid.Column="2"
+                                            x:Name="RegionTargetRadio"
+                                            Checked="OnSelectionChanged"
+                                            Content="区域"
+                                            GroupName="TargetGroup"
+                                            Style="{StaticResource SegmentRadioStyle}" />
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="200" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Spacing="6" VerticalAlignment="Bottom">
+                                <TextBlock
+                                    x:Name="ElapsedTimeText"
+                                    HorizontalAlignment="Center"
+                                    Style="{StaticResource MutedTextStyle}"
+                                    Text="00:00"
+                                    Visibility="Collapsed" />
+                                <Button
+                                    x:Name="StartButton"
+                                    Click="OnStartClicked"
+                                    Width="72"
+                                    Height="46"
+                                    Style="{StaticResource PrimaryButtonStyle}">
+                                    <FontIcon
+                                        x:Name="PrimaryActionIcon"
+                                        FontSize="18"
+                                        Glyph="&#xE768;" />
+                                </Button>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="捕获目标" />
+                                <ComboBox
+                                    x:Name="CaptureTargetCombo"
+                                    Width="160"
+                                    HorizontalAlignment="Stretch"
+                                    DisplayMemberPath="DisplayName"
+                                    SelectionChanged="OnSelectionChanged" />
+                            </StackPanel>
+
+                            <Border x:Name="QualityOptionsPanel" Grid.Column="2" Style="{StaticResource OptionPanelBorderStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="画质" />
+                                    <ComboBox x:Name="QualityCombo" DisplayMemberPath="Label" SelectionChanged="OnSelectionChanged" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="FrameRateOptionsPanel" Grid.Column="3" Style="{StaticResource OptionPanelBorderStyle}">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Style="{StaticResource SectionLabelTextStyle}" Text="帧率" />
+                                    <ComboBox x:Name="FrameRateCombo" DisplayMemberPath="Label" SelectionChanged="OnSelectionChanged" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource SectionBorderStyle}" Padding="14,12">
+                    <TextBlock
+                        x:Name="StatusText"
+                        Foreground="{StaticResource AppTextPrimaryBrush}"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Text="就绪" />
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <Border
+            x:Name="ToastHost"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            Margin="0,28,0,0"
+            Padding="16,10"
+            Background="#F3F8FF"
+            BorderBrush="#BCD4F6"
+            BorderThickness="1"
+            CornerRadius="16"
+            Opacity="0"
+            Visibility="Collapsed">
+            <TextBlock
+                x:Name="ToastText"
+                Foreground="{StaticResource AppTextPrimaryBrush}"
+                FontSize="13"
+                FontWeight="SemiBold" />
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,34 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34309.116
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ezmovie.App", "src\ezmovie.App\ezmovie.App.csproj", "{9049B5E0-876B-4493-80B5-3B9B8E1DE0C7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ezmovie.Core", "src\ezmovie.Core\ezmovie.Core.csproj", "{594499D3-95A4-47E1-A2D3-8AA1C20A5D47}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ezmovie.Infrastructure", "src\ezmovie.Infrastructure\ezmovie.Infrastructure.csproj", "{56A86E3A-DC6F-41A0-8690-EBACD5247C9B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9049B5E0-876B-4493-80B5-3B9B8E1DE0C7}.Debug|x64.ActiveCfg = Debug|x64
+		{9049B5E0-876B-4493-80B5-3B9B8E1DE0C7}.Debug|x64.Build.0 = Debug|x64
+		{9049B5E0-876B-4493-80B5-3B9B8E1DE0C7}.Release|x64.ActiveCfg = Release|x64
+		{9049B5E0-876B-4493-80B5-3B9B8E1DE0C7}.Release|x64.Build.0 = Release|x64
+		{594499D3-95A4-47E1-A2D3-8AA1C20A5D47}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{594499D3-95A4-47E1-A2D3-8AA1C20A5D47}.Debug|x64.Build.0 = Debug|Any CPU
+		{594499D3-95A4-47E1-A2D3-8AA1C20A5D47}.Release|x64.ActiveCfg = Release|Any CPU
+		{594499D3-95A4-47E1-A2D3-8AA1C20A5D47}.Release|x64.Build.0 = Release|Any CPU
+		{56A86E3A-DC6F-41A0-8690-EBACD5247C9B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{56A86E3A-DC6F-41A0-8690-EBACD5247C9B}.Debug|x64.Build.0 = Debug|Any CPU
+		{56A86E3A-DC6F-41A0-8690-EBACD5247C9B}.Release|x64.ActiveCfg = Release|Any CPU
+		{56A86E3A-DC6F-41A0-8690-EBACD5247C9B}.Release|x64.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
